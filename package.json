@@ -1,0 +1,18 @@
+{
+  "name": "dev-bonghoangvan",
+  "version": "1.0.0",
+  "description": "Profile README generator",
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "render": "node scripts/render.mjs",
+    "build": "node scripts/collect.mjs && node scripts/render.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "simple-icons": "^16.41.0"
+  },
+  "type": "module",
+  "private": true
+}

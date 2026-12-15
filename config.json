@@ -1,0 +1,25 @@
+{
+  "displayName": "DEV2FAR",
+  "tagline": "solo full-stack dev — 3D web apps, desktop tools & learning products",
+  "now": "building in private, shipping soon",
+  "portraitSize": 34,
+  "portraitMode": "warm",
+  "excludeRepos": [],
+  "core": {
+    "angular": 5,
+    "react": 4
+  },
+  "extraTech": {
+    "shopify": 2,
+    "blender": 1,
+    "comfyui": 1,
+    "rust": 1,
+    "python": 1
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/dev-bonghoangvan"
+    }
+  ]
+}
