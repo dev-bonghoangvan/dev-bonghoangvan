@@ -6,7 +6,7 @@ export const GROUPS = {
   motion: "3d & motion",
   be: "backend",
   infra: "devops",
-  desktop: "apps & ai",
+  ai: "ai",
 };
 
 const t = (label, group, icon, deps = [], extra = {}) => ({ label, group, icon, deps, ...extra });
@@ -70,14 +70,18 @@ export const TECH = {
   jest: t("Jest", "infra", "jest", ["jest"]),
   pytest: t("pytest", "infra", "pytest", ["pytest"]),
 
-  tauri: t("Tauri", "desktop", "tauri", ["@tauri-apps/api"]),
-  egui: t("egui", "desktop", "egui", ["eframe", "egui"]),
+  tauri: t("Tauri", "fe", "tauri", ["@tauri-apps/api"]),
+  egui: t("egui", "fe", "egui", ["eframe", "egui"]),
 
-  openai: t("OpenAI", "desktop", "openai", ["openai"]),
-  gemini: t("Gemini", "desktop", "googlegemini", ["google-genai", "@google/genai"]),
-  groq: t("Groq", "desktop", null, ["groq"]),
-  comfyui: t("ComfyUI", "desktop", null),
-  claude: t("Claude Code", "desktop", "claude", [], { file: /(^|\/)CLAUDE\.md$/ }),
+  openai: t("OpenAI", "ai", "openai", ["openai"]),
+  gemini: t("Gemini", "ai", "googlegemini", ["google-genai", "@google/genai"]),
+  groq: t("Groq", "ai", null, ["groq"]),
+  comfyui: t("ComfyUI", "ai", null),
+  claude: t("Claude Code", "ai", "claude", [], { file: /(^|\/)CLAUDE\.md$/ }),
+  claudeapi: t("Claude API", "ai", "anthropic", ["@anthropic-ai/sdk", "anthropic"]),
+  mcp: t("MCP", "ai", "modelcontextprotocol", ["@modelcontextprotocol/sdk", "mcp", "fastmcp"]),
+  higgsfield: t("Higgsfield", "ai", null),
+  tripo: t("Tripo 3D", "ai", null),
 };
 
 export function detectFromDeps(names, files, langs) {

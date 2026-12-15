@@ -135,11 +135,16 @@ function stack() {
   const labelW = 104, tw = 82, th = 92, gx = 7, gy = 8;
   const perRow = Math.floor((W - PAD * 2 - labelW + gx) / (tw + gx));
   let y = 74, i = 0, body = heading(40, "stack", "ls ~/stack --sort=projects", 0);
-  body += text(W - PAD, 40, "■ = 1 project · ★ = core skill level", { size: 11, fill: C.faint, anchor: "end", d: 200 });
+  body += text(W - PAD, 40, "■ = 1 project · ★ = skill level", { size: 11, fill: C.faint, anchor: "end", d: 200 });
   for (const [gid, gname] of Object.entries(GROUPS)) {
     const core = config.core || {}; // tech id -> stars (1-5)
-    const items = Object.entries(data.tech).filter(([id]) => TECH[id].group === gid)
-      .sort((a, b) => (core[b[0]] || 0) - (core[a[0]] || 0));
+    const skills = config.skills || {}, keep = config.keep || [], min = config.minProjects || 1;
+    // Repo-counted tech: hide one-offs unless they are core or explicitly kept.
+    // Skills (AI tools) are not counted from repos; they show a star level instead.
+    const items = gid === "ai"
+      ? Object.keys(skills).filter((id) => TECH[id]).map((id) => [id, 0])
+      : Object.entries(data.tech).filter(([id]) => TECH[id].group === gid && (data.tech[id] >= min || core[id] || keep.includes(id)))
+          .sort((a, b) => (core[b[0]] || 0) - (core[a[0]] || 0));
     if (!items.length) continue;
     body += text(PAD, y + 22, `~/${gname}`, { size: 12, fill: C.dim, d: 150 + i * 28 });
     items.forEach(([id, n], k) => {
@@ -150,8 +155,13 @@ function stack() {
       body += `<g class="f" style="animation-delay:${d}ms"><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="8" fill="${isCore ? "#152434" : C.card}" stroke="${isCore ? C.lv[4] : C.line}"/>` +
         (isCore ? [0, 1, 2, 3, 4].map((k) => star(x + 10 + k * 10, y + 9, 4.2, k < stars ? C.lv[4] : C.faint)).join("") : "") +
         icon(tech, x + tw / 2, y + (isCore ? 30 : 26), isCore ? 24 : 26) +
-        `<text x="${x + tw - 7}" y="${y + 14}" font-size="10" fill="${C.faint}" text-anchor="end">${n}</text>` +
+        (gid === "ai" ? "" : `<text x="${x + tw - 7}" y="${y + 14}" font-size="10" fill="${C.faint}" text-anchor="end">${n}</text>`) +
         `<text x="${x + tw / 2}" y="${y + 55}" font-size="${tech.label.length > 10 ? 9.5 : 11}" fill="${C.text}" text-anchor="middle">${esc(tech.label)}</text></g>`;
+      if (gid === "ai") {
+        const lvl = skills[id] || 0;
+        for (let s = 0; s < 5; s++) body += `<g class="p" style="animation-delay:${d + 200 + s * 70}ms">${star(x + tw / 2 - 24 + s * 12, y + 74, 5, s < lvl ? C.lv[4] : C.faint)}</g>`;
+        return;
+      }
       for (let s = 0; s < 20; s++) {
         const sx = x + 6 + (s % 10) * 7.2, sy = y + 66 + Math.floor(s / 10) * 8;
         body += sq(sx, sy, 5.6, s < n ? C.lv[s < 10 ? 4 : 3] : C.lv[0], d + 200 + s * 35, 1);
