@@ -116,7 +116,7 @@ function icon(tech, cx, cy, s) {
     const fill = lum(si.hex) < 0.22 ? C.text : "#" + si.hex;
     return `<path transform="translate(${f1(cx - s / 2)} ${f1(cy - s / 2)}) scale(${s / 24})" fill="${fill}" d="${si.path}"/>`;
   }
-  const mono = tech.label.replace(/[^A-Za-z0-9]/g, "").slice(0, 2);
+  const mono = tech.mono || tech.label.replace(/[^A-Za-z0-9]/g, "").slice(0, 2);
   return `<rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" rx="5" fill="${C.lv[2]}"/>` +
     `<text x="${cx}" y="${cy + 4.5}" font-size="13" font-weight="700" fill="${C.text}" text-anchor="middle">${esc(mono)}</text>`;
 }
